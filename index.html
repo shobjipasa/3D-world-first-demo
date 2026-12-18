@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>RAJUK Uttara Model College — Drone Explorer</title>
+  <style>html,body{background:#0d1117;height:100%;margin:0;font-family:Segoe UI,system-ui,sans-serif;overflow:hidden}#c{touch-action:none;outline:none;width:100vw;height:100dvh;display:block}.tch{display:none}.touch .tch{display:block}.touch .key{display:none}.touch #hud{top:max(8px, env(safe-area-inset-top));min-width:0;padding:6px 10px;left:8px}.touch #hud .s,.touch #spd{display:none}body:not(.touch) #start .tch,.touch #start .key{display:none!important}#touch{pointer-events:none;z-index:3;-webkit-user-select:none;user-select:none;position:fixed;inset:0}#touch>*{pointer-events:auto;touch-action:none}#touch button{color:#f3f5f7;-webkit-tap-highlight-color:transparent;background:#0e141c9e;border:1px solid #ffffff2e;border-radius:12px;font:600 14px system-ui,sans-serif}#touch button:active{background:#2c7fc4b3}#stick{left:max(18px, env(safe-area-inset-left));bottom:max(22px, env(safe-area-inset-bottom));background:#0e141c59;border:2px solid #ffffff40;border-radius:50%;width:130px;height:130px;position:absolute}#knob{background:#ffffff8c;border-radius:50%;width:50px;height:50px;position:absolute;top:40px;left:40px}#lift{right:max(18px, env(safe-area-inset-right));bottom:max(22px, env(safe-area-inset-bottom));flex-direction:column;gap:12px;display:flex;position:absolute}#lift button{border-radius:50%;width:64px;height:64px;font-size:22px}#tbar{right:max(8px, env(safe-area-inset-right));top:max(8px, env(safe-area-inset-top));flex-direction:column;gap:8px;display:flex;position:absolute}#tbar button{text-align:left;padding:9px 12px}.panel{color:#f3f5f7;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:none;background:#0e141c9e;border:1px solid #ffffff1f;border-radius:10px;position:fixed}#hud{min-width:270px;padding:10px 14px;top:14px;left:14px}#hud .t{letter-spacing:.2px;font-size:15px;font-weight:700}#hud .s{opacity:.75;margin-bottom:6px;font-size:12px}#zone{color:#ffd640;margin:2px 0 4px;font-size:14px}.row{opacity:.92;gap:12px;font:12px ui-monospace,Consolas,monospace;display:flex}#time{opacity:.85;margin-top:4px;font-size:12px}#help{padding:10px 14px;font-size:12px;line-height:1.65;bottom:14px;left:14px}#help b{color:#9fd0ff;min-width:64px;font-weight:600;display:inline-block}#mini{border:1px solid #ffffff40;border-radius:10px;position:fixed;bottom:14px;right:14px;box-shadow:0 6px 24px #00000059}.hidden{display:none!important}#start{color:#fff;cursor:pointer;z-index:5;background:radial-gradient(#0a10188c,#0a1018d9);place-items:center;transition:opacity .4s;display:grid;position:fixed;inset:0}#start.gone{opacity:0;pointer-events:none}#start .card{text-align:center;background:#141e2abf;border:1px solid #ffffff26;border-radius:14px;max-width:560px;padding:28px 34px}#start h1{margin:0 0 4px;font-size:26px}#start .bn{color:#9fd0ff;margin-bottom:14px;font-family:Nirmala UI,sans-serif;font-size:20px}#start p{opacity:.85;margin:6px 0;font-size:14px}#start .go{background:#2c7fc4;border-radius:999px;margin-top:16px;padding:10px 22px;font-weight:600;display:inline-block}#toast{opacity:0;padding:10px 18px;font-size:16px;transition:opacity .25s,transform .25s;top:50%;left:50%;transform:translate(-50%,-50%)scale(.96)}#toast.on{opacity:1;transform:translate(-50%,-50%)scale(1)}#cross{pointer-events:none;background:#ffffffb3;border-radius:50%;width:6px;height:6px;margin:-3px 0 0 -3px;position:fixed;top:50%;left:50%;box-shadow:0 0 0 1px #0006}</style>
+  <script type="module" crossorigin src="./assets/index-Cjb-6I8s.js"></script>
+</head>
+<body>
+  <canvas id="c" tabindex="0"></canvas>
+  <div id="cross"></div>
+  <div id="hud" class="panel">
+    <div class="t">RAJUK Uttara Model College</div>
+    <div class="s">Sector 6, Uttara, Dhaka · Drone Explorer</div>
+    <div id="zone">—</div>
+    <div class="row"><span id="alt"></span><span id="fps"></span></div>
+    <div class="row"><span id="spd"></span></div>
+    <div id="time"></div>
+  </div>
+  <div id="help" class="panel">
+    <div><b>Mouse</b> look (click to capture · Esc to release)</div>
+    <div><b>W A S D</b> fly · <b>E / Space</b> up · <b>Q / C</b> down</div>
+    <div><b>Shift</b> boost · <b>Wheel</b> cruise speed</div>
+    <div><b>1 – 0</b> waypoints (3 = classroom, 8 = lab)</div>
+    <div><b>T</b> time of day (incl. night)</div>
+    <div><b>P</b> quality: high / smooth</div>
+    <div><b>G</b> ghost mode · <b>M</b> map · <b>H</b> help</div>
+  </div>
+  <canvas id="mini" width="180" height="420"></canvas>
+  <div id="toast" class="panel"></div>
+  <div id="start">
+    <div class="card">
+      <h1>RAJUK Uttara Model College</h1>
+      <div class="bn">রাজউক উত্তরা মডেল কলেজ</div>
+      <p>Fly the campus as a drone. Slip through doors and open verandahs to look inside the classrooms.</p>
+      <p class="key">Mouse to look · WASD to fly · E/Q up and down · 1–0 jump to waypoints</p>
+      <p class="tch">Left stick to fly · drag to look · ▲▼ up and down · buttons for time of day and views</p>
+      <div class="go key">Click to take off</div><div class="go tch">Tap to take off</div>
+    </div>
+  </div>
+</body>
+</html>
